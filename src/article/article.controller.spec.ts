@@ -4,11 +4,23 @@ import { ArticleService } from './article.service';
 
 describe('ArticleController', () => {
   let controller: ArticleController;
+  const articleServiceMock = {
+    create: jest.fn(),
+    findAll: jest.fn(),
+    findOne: jest.fn(),
+    update: jest.fn(),
+    remove: jest.fn(),
+  };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ArticleController],
-      providers: [ArticleService],
+      providers: [
+        {
+          provide: ArticleService,
+          useValue: articleServiceMock,
+        },
+      ],
     }).compile();
 
     controller = module.get<ArticleController>(ArticleController);

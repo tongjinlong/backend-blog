@@ -1,98 +1,153 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Blog Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+基于 NestJS 构建的博客文章管理后端服务，提供文章的创建、查询、更新和删除接口。项目使用 TypeORM 连接 PostgreSQL，并通过 Swagger 暴露接口文档。
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 技术栈
 
-## Description
+- NestJS 11
+- TypeScript
+- TypeORM
+- PostgreSQL
+- Swagger / OpenAPI
+- class-validator
+- Jest
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 功能说明
 
-## Project setup
+- 文章管理：支持新增文章、获取文章列表、按 ID 查询文章、更新文章和删除文章。
+- 数据校验：全局启用 `ValidationPipe`，会过滤 DTO 未定义字段，并拒绝额外字段。
+- 类型转换：请求参数会通过全局管道自动转换为目标类型。
+- 接口文档：启动服务后可通过 Swagger 页面查看 API 文档。
+- 数据持久化：文章数据保存到 PostgreSQL，实体由 TypeORM 管理。
 
-```bash
-$ yarn install
+## 环境变量
+
+项目会从 `.env` 读取数据库配置：
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+DB_DATABASE=blog
 ```
 
-## Compile and run the project
+当前 TypeORM 配置中启用了 `synchronize: true`，适合开发阶段自动同步表结构。生产环境建议改为 `false` 并使用迁移管理数据库结构。
+
+## 安装与启动
 
 ```bash
-# development
-$ yarn run start
-
-# watch mode
-$ yarn run start:dev
-
-# production mode
-$ yarn run start:prod
+yarn install
 ```
 
-## Run tests
+开发模式：
 
 ```bash
-# unit tests
-$ yarn run test
-
-# e2e tests
-$ yarn run test:e2e
-
-# test coverage
-$ yarn run test:cov
+yarn run start:dev
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+普通启动：
 
 ```bash
-$ yarn install -g @nestjs/mau
-$ mau deploy
+yarn run start
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+生产模式：
 
-## Resources
+```bash
+yarn run build
+yarn run start:prod
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+服务默认监听端口为 `3000`，也可以通过 `PORT` 环境变量指定端口。
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## API 文档
 
-## Support
+启动服务后访问：
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```text
+http://localhost:3000/api/docs
+```
 
-## Stay in touch
+应用设置了全局接口前缀 `api`，所有业务接口都以 `/api` 开头。
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## 文章接口
+
+| 方法     | 路径                | 说明                             |
+| -------- | ------------------- | -------------------------------- |
+| `POST`   | `/api/articles`     | 创建文章                         |
+| `GET`    | `/api/articles`     | 获取文章列表，按创建时间倒序返回 |
+| `GET`    | `/api/articles/:id` | 根据 ID 查询文章                 |
+| `PATCH`  | `/api/articles/:id` | 更新文章                         |
+| `DELETE` | `/api/articles/:id` | 删除文章，成功后返回 `204`       |
+
+### 创建文章请求体
+
+```json
+{
+  "title": "文章标题",
+  "content": "文章内容",
+  "author": "作者"
+}
+```
+
+字段校验规则：
+
+- `title`：必填，字符串，最大长度 100。
+- `content`：必填，字符串。
+- `author`：必填，字符串，最大长度 50。
+
+### 文章数据结构
+
+```json
+{
+  "id": 1,
+  "title": "文章标题",
+  "content": "文章内容",
+  "author": "作者",
+  "createdAt": "2026-05-22T00:00:00.000Z",
+  "updatedAt": "2026-05-22T00:00:00.000Z"
+}
+```
+
+## 项目结构
+
+```text
+src
+├── main.ts
+├── app.module.ts
+└── article
+    ├── article.controller.ts
+    ├── article.service.ts
+    ├── article.module.ts
+    ├── dto
+    │   ├── create-article.dto.ts
+    │   └── update-article.dto.ts
+    └── entities
+        └── article.entity.ts
+```
+
+## 测试与代码质量
+
+```bash
+# 单元测试
+yarn run test
+
+# e2e 测试
+yarn run test:e2e
+
+# 测试覆盖率
+yarn run test:cov
+
+# ESLint 修复
+yarn run lint
+
+# Prettier 格式化
+yarn run format
+```
+
+当前测试文件仍保留了部分初始化模板写法，`ArticleService` 相关测试需要补充 `ArticleRepository` mock 后才能正常通过。
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+本项目使用 MIT License，详见 [LICENSE](./LICENSE)。
